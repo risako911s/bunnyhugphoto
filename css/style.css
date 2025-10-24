@@ -1,0 +1,936 @@
+@charset "UTF-8";
+
+html {
+    font-size: 100%;
+    font-family: 'Itim';
+    color: #5A4F48;
+    background-color: #F3EEEB;
+}
+
+img {
+    max-width: 100%;
+    object-fit: cover;
+    vertical-align: bottom;
+}
+
+a {
+    display: inline-block;
+    text-decoration: none;
+    color: #5A4F48;
+}
+
+li {
+    list-style: none;
+}
+
+
+/* 共通部分 */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 16px;
+}
+
+.section-title {
+    display: inline-block;
+    border-bottom: 4px solid #D7C9C0;
+    margin-bottom: 56px;
+    font-size: 24px;
+    padding-top: 130px;
+    margin-top: -15px;
+}
+
+/* header */
+
+header {
+    background-color: #EFE7E1;
+    height: 100px;
+    position: fixed;
+    width: 100%;
+    z-index: 30;
+    top: 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+}
+
+h1 {
+    line-height: 1px;
+}
+
+.nav {
+    display: flex;
+}
+
+.nav li {
+    padding-right: 32px;
+}
+
+.nav li:last-child {
+    padding-right: 0;
+}
+
+.toggle_btn {
+    display: none;
+}
+
+.mask {
+    display: none;
+}
+
+/* main */
+/* mainvisual */
+
+main {
+    padding-top: 100px;
+}
+
+.mainvisual {
+    position: relative;
+}
+
+.mainvisual p {
+    font-size: 24px;
+    color: #FAF9F7;
+    position: absolute;
+    top: 250px;
+    right: 5%;
+}
+
+/* スライドショー */
+
+.slide {
+    position: relative;
+    overflow: hidden;
+    /* 画像のサイズに合わせて変更ください */
+    width: 100%;
+    height: calc(100vh - 100px);
+}
+
+/*=== 画像の設定 ======================================= */
+
+.slide img {
+    display: block;
+    position: absolute;
+    /* 画像のサイズを表示エリアに合せる */
+    width: inherit;
+    height: inherit;
+    opacity: 0;
+    animation: slideAnime 10s ease infinite;
+}
+
+/*=== スライドのアニメーションを段差で開始する ========= */
+.slide img:nth-of-type(1) {
+    animation-delay: 0s
+}
+
+.slide img:nth-of-type(2) {
+    animation-delay: 5s
+}
+
+/*=== スライドのアニメーション ========================= */
+@keyframes slideAnime {
+    0% {
+        opacity: 0
+    }
+
+    6% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 1
+    }
+
+    56% {
+        opacity: 0
+    }
+
+    100% {
+        opacity: 0
+    }
+}
+
+
+/* message */
+
+.message {
+    margin: 80px auto;
+}
+
+.message p {
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.message p:last-of-type {
+    margin-bottom: 0;
+}
+
+
+/* plan */
+
+.plan {
+    background-color: #FAF9F7;
+    padding-bottom: 32px;
+    border-radius: 40px;
+    padding-inline: 40px;
+}
+
+.plan-detail {
+    display: flex;
+    flex-direction: space-between;
+    justify-content: center;
+    gap: 64px;
+}
+
+.plan-title {
+    font-size: 18px;
+    margin-bottom: 24px;
+}
+
+.plan-img {
+    margin-bottom: 24px;
+}
+
+.plan-detail li {
+    background-color: #E9D8CD;
+    padding: 24px 50px;
+    margin-bottom: 50px;
+    width: 100%;
+    border-radius: 40px;
+}
+
+.plan-detail li:last-child {
+    margin-right: 0px;
+}
+
+.btn {
+    border: 1px solid #D7C9C0;
+    padding: 16px 56px;
+    background-color: #D1C1B6;
+    border-radius: 200px;
+    display: inline-block;
+    margin-bottom: 32px;
+}
+
+
+/* gallery */
+
+.gallery {
+    padding: 60px 0;
+}
+
+.gallery ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 56px;
+}
+
+
+.gallery li img {
+    position: relative;
+    box-shadow: 5px 5px 5px 5px #ccc;
+}
+
+.category li::before {
+    position: absolute;
+    content: "";
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.photo-lists img {
+    border-radius: 20%;
+}
+
+.photo-list {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.photo-list .date {
+    margin-right: 16px;
+}
+
+.gallery .btn {
+    margin-top: 60px;
+}
+
+
+/* qa */
+
+.qa {
+    background-color: #FAF9F7;
+    padding-bottom: 56px;
+    border-radius: 40px;
+    padding-inline: 16px;
+}
+
+.accordion {
+    margin-inline: auto;
+    margin-top: 30px;
+    max-width: 1000px;
+    position: relative;
+    width: 100%;
+    text-align: left;
+}
+
+.accordion-title {
+    color: #5A4F48;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 10px 20px;
+}
+
+.accordion-content {
+    display: none;
+    padding: 10px 20px;
+}
+
+.accordion-content p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.accordion span {
+    margin-right: 24px;
+    font-family: 'Langar';
+}
+
+.accordion-title span {
+    color: #856400;
+}
+
+.accordion-content span {
+    color: #C43939;
+}
+
+/* タイトルの背景色 */
+.accordion-item:nth-of-type(1) .accordion-title {
+    background-color: #EFE4DB;
+}
+
+.accordion-item:nth-of-type(2) .accordion-title {
+    background-color: #EFE4DB;
+}
+
+.accordion-item:nth-of-type(3) .accordion-title {
+    background-color: #EFE4DB;
+}
+
+/* コンテンツボックスの枠線 */
+.accordion-item:nth-of-type(1) .accordion-content {
+    border-bottom: 2px solid #EFE4DB;
+    border-left: 2px solid #EFE4DB;
+    border-right: 2px solid #EFE4DB;
+}
+
+.accordion-item:nth-of-type(2) .accordion-content {
+    border-bottom: 2px solid #EFE4DB;
+    border-left: 2px solid #EFE4DB;
+    border-right: 2px solid #EFE4DB;
+}
+
+.accordion-item:nth-of-type(3) .accordion-content {
+    border-bottom: 2px solid #EFE4DB;
+    border-left: 2px solid #EFE4DB;
+    border-right: 2px solid #EFE4DB;
+}
+
+/* 矢印 */
+.accordion-title {
+    position: relative;
+}
+
+.accordion-title::after {
+    border-right: solid 2px #5A4F48;
+    border-top: solid 2px #5A4F48;
+    content: "";
+    display: block;
+    height: 8px;
+    position: absolute;
+    right: 25px;
+    top: 38%;
+    transform: rotate(135deg);
+    transition: transform .3s ease-in-out, top .3s ease-in-out;
+    width: 8px;
+}
+
+.accordion-title.open::after {
+    top: 45%;
+    transform: rotate(-45deg);
+}
+
+
+
+/* profile */
+
+
+.profile {
+    margin-bottom: 80px;
+}
+
+.profile-img {
+    width: 30%;
+}
+
+.photographer img {
+    border-radius: 50%;
+    height: 252px;
+}
+
+.photographer {
+    display: flex;
+    column-gap: 16px;
+
+}
+
+.profile-detail {
+    width: 70%;
+}
+
+.photographer-name {
+    margin-top: 60px;
+    margin-bottom: 32px;
+}
+
+.profile-detail span {
+    display: inline-block;
+    margin-left: 20px;
+}
+
+.profile-detail h3 {
+    margin-top: 40px;
+    margin-bottom: 32px;
+}
+
+.photographer-message {
+    text-align: left;
+}
+
+.profile-detail dl {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+
+.profile-detail dt {
+    width: 20%;
+}
+
+.profile-detail dd {
+    width: 80%;
+}
+
+
+/* footer */
+
+footer {
+    background-color: #EFE7E1;
+    padding-top: 32px;
+    padding-bottom: 16px;
+}
+
+footer .container {
+    display: flex;
+    align-items: center;
+}
+
+footer .nav {
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.footer-left {
+    width: 50%;
+}
+
+.footer-icon {
+    display: flex;
+    gap: 34px;
+    margin-bottom: 32px;
+}
+
+.sns-icon {
+    display: flex;
+    align-items: center;
+}
+
+.sns {
+    display: block;
+    padding-right: 16px;
+}
+
+/* ふきだし */
+
+.balloon-text {
+    width: 300px;
+    display: inline-block;
+    border: 1px solid #AE8B5E;
+    border-radius: 15px;
+    background-color: #AE8B5E;
+    color: #FAF9F7;
+    padding: 10px;
+    position: relative;
+}
+
+/* 矢印 */
+
+.balloon-text::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 90%;
+    margin-left: -15px;
+    border: 12px solid transparent;
+    border-bottom: 12px solid #AE8B5E;
+    z-index: 1;
+}
+
+.balloon-text p {
+    margin: 0;
+    padding: 0;
+}
+
+
+.map {
+    width: 50%;
+}
+
+iframe {
+    width: 100%;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 32px;
+}
+
+
+/* 下層ページ 共通部分 */
+
+.inner-mainvisual {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.inner-mainvisual img {
+    width: 100%;
+}
+
+.page-title {
+    color: #FAF9F7;
+    display: inline-block;
+    border-bottom: 4px solid #D7C9C0;
+    font-size: 24px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* plan.html */
+
+
+
+.plan-title {
+    text-align: center;
+}
+
+.plan-detail p {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.plan-detail .price span {
+    border: 1px solid #EF9156;
+    border-radius: 4px;
+    background-color: #EF9156;
+    color: #FFFBFB;
+    padding: 8px 24px;
+    margin-right: 16px;
+}
+
+.detail-inner {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.detail-item {
+    width: 30%;
+}
+
+.detail-inner img {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.detail-img {
+    border-radius: 50%;
+    background-color: #D7C9C0;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto;
+    position: relative;
+
+}
+
+.photo-plan-message p {
+    text-align: center;
+    margin: 50px 0 100px 0;
+
+}
+
+.slick-items {
+    width: 100%;
+    height: 100%;
+}
+
+.slick-slide img {
+    margin: 0 auto;
+}
+
+.slick-items li {
+    padding: 0 6px;
+}
+
+/* contact.html */
+
+.contact-form {
+    background-color: #FAF9F7;
+    border-radius: 40px;
+    padding: 40px 90px;
+}
+
+.contact-form dl {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.contact-form dt {
+    width: 30%;
+    margin-bottom: 24px;
+}
+
+.contact-form dd {
+    width: 70%;
+    border: 1px solid #D0D0D0;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.contact-form input {
+    width: auto;
+}
+
+.contact-form textarea {
+    padding: 16px;
+    width: 100%;
+}
+
+.contact-btn {
+    border: 1px solid #D7C9C0;
+    padding: 16px 80px;
+    background-color: #D1C1B6;
+    border-radius: 200px;
+    display: inline-block;
+    margin-bottom: 32px;
+}
+
+.contact-btn input {
+    font-size: 16px;
+}
+
+.contact-form .radio {
+    text-align: left;
+    border: none;
+}
+
+
+/* gallery.html */
+
+.photo-lists {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 56px;
+}
+
+.pagenation {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.pagenation li {
+    font-size: 14px;
+    border: 1px solid #D1C1B6;
+    background-color: #D1C1B6;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin-right: 32px;
+    margin-bottom: 32px;
+    line-height: 60px;
+}
+
+.pagenation li:last-child {
+    margin-right: 0px;
+}
+
+.back-home-btn {
+    font-size: 14px;
+    display: inline-block;
+    border: solid 1px #D1C1B6;
+    background-color: #D1C1B6;
+    border-radius: 200px;
+    padding: 16px 56px;
+    margin-bottom: 64px;
+}
+
+
+/* responsive */
+
+@media (max-width: 1100px) {
+
+    .balloon-text {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* ハンバーガーメニュー */
+
+    nav {
+        width: 300px;
+        background: #FAF9F7;
+        padding: 25px;
+        position: fixed;
+        top: 0;
+        left: -300px;
+        bottom: 0;
+        opacity: 0;
+        overflow-y: auto;
+        transition: 0.5s;
+        z-index: 20;
+    }
+
+    .open nav {
+        left: 0;
+        opacity: 1;
+    }
+
+    nav .nav {
+        margin-bottom: 30px;
+        flex-direction: column;
+    }
+
+    .nav li {
+        padding: 10px 0;
+    }
+
+    .toggle_btn {
+        width: 30px;
+        height: 30px;
+        position: relative;
+        transition: all 0.5s;
+        cursor: pointer;
+        z-index: 20;
+        display: block;
+    }
+
+    .toggle_btn span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: #3F3A36;
+        transition: all 0.5s;
+        position: absolute;
+    }
+
+    .toggle_btn span:nth-child(1) {
+        top: 22%;
+    }
+
+    .toggle_btn span:nth-child(2) {
+        top: 50%;
+    }
+
+    .toggle_btn span:nth-child(3) {
+        top: 78%;
+    }
+
+    /* ハンバーガーメニューを押した後 */
+
+    .open nav {
+        left: 0;
+        opacity: 1;
+    }
+
+    /* バツ */
+
+    .open .toggle_btn span {
+        background-color: #fff;
+    }
+
+    .open .toggle_btn span:nth-child(1) {
+        transform: rotate(-45deg);
+        top: 50%;
+    }
+
+    .open .toggle_btn span:nth-child(2) {
+        transform: rotate(45deg);
+    }
+
+    .open .toggle_btn span:nth-child(3) {
+        transform: rotate(45deg);
+        top: 50%;
+    }
+
+    /* 出現させる */
+
+    .mask {
+        display: none;
+        transition: 0.5s;
+    }
+
+    .open .mask {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        opacity: 0.8;
+        z-index: 10;
+        cursor: pointer;
+    }
+
+
+    .inner-mainvisual img {
+        height: 200px;
+    }
+
+    .plan-detail {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        padding: 16px 0px;
+        width: 100%;
+    }
+
+    .accordion-title {
+        font-size: 14px;
+    }
+
+    .gallery ul {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .photographer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .profile-img {
+        width: 100%;
+    }
+
+    .profile-detail {
+        width: 100%;
+    }
+
+    .accordion span {
+        margin-right: 8px;
+    }
+
+    footer .container {
+        flex-direction: column;
+    }
+
+    footer .nav {
+        flex-wrap: wrap;
+    }
+
+    footer .nav li {
+        margin-right: 16px;
+    }
+
+    .footer-left {
+        width: 100%;
+    }
+
+    .map {
+        width: 100%;
+    }
+
+
+    .balloon-text {
+        display: none;
+    }
+
+
+
+    /* plan.html */
+
+
+
+    /* gallery.html */
+
+    .photo-lists {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+
+    /* contact.html */
+
+    .contact-form dl {
+        flex-direction: column;
+    }
+    
+    
+    .contact-form dt {
+        width: 100%;
+        margin-bottom: 8px;
+        text-align: left;
+    }
+
+    .contact-form dd {
+        width: 100%;
+        /* margin-bottom: 24px; */
+    }
+
+    /* .contact-form input {
+        width: auto;
+    } */
+
+    .contact-btn {
+        padding: 16px 0px;
+        width: 100%;
+    }
+}
